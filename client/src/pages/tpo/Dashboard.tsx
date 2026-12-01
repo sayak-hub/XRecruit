@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../../api';
+import { api, download } from '../../api';
 import { useAuth } from '../../context/AuthContext';
 import { fmtDate } from '../../format';
 import { Empty, ErrorNote, PageHead, Spinner, useLoad, useToast } from '../../components/ui';
@@ -38,6 +38,7 @@ export default function Dashboard() {
                   <td className="py-3 pr-4">{fmtDate(d.deadline)}</td>
                   {isTpo && <td className="py-3 pr-4 font-semibold">{d.applicant_count}</td>}
                   <td className="py-3 text-right"><div className="flex justify-end gap-4">
+                    <button className="btn-text" onClick={() => download(`/drives/${d.id}/jd.pdf`, `JD-${`${d.company}-${d.role}`.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '')}.pdf`).catch((e) => toast(e.message))}>Download JD<span className="sr-only"> for {d.role} at {d.company}</span></button>
                     <Link className="btn-text" to={`/drives/${d.id}/applicants`}>Applicants</Link>
                     {isTpo && d.section !== 'completed' && <Link className="btn-text" to={`/drives/${d.id}/shortlist`}>Upload shortlist</Link>}
                     {isTpo && d.section !== 'completed' && <button className="text-sm font-semibold text-slate hover:text-ink" onClick={() => close(d)}>Mark completed</button>}

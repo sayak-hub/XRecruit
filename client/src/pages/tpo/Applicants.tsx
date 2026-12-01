@@ -72,6 +72,7 @@ export default function Applicants() {
               {rows.map((a) => (
                 <tr key={a.id} className="border-b border-rule align-top">
                   <td className="py-3 pr-3"><p className="font-semibold">{a.name}</p><p className="text-slate">{a.roll_no} · {a.email}</p>
+                    {a.google_link && <a className="btn-text" href={a.google_link} target="_blank" rel="noreferrer noopener">Open Google link</a>}
                     {Object.keys(a.answers).length > 0 && <details className="mt-1"><summary className="cursor-pointer text-crimson">Form answers</summary>{Object.entries(a.answers).map(([q, v]) => <p key={q} className="mt-1 max-w-xs"><span className="font-medium">{q}</span><br />{String(v)}</p>)}</details>}
                   </td>
                   <td className="py-3 pr-3">{a.campus}<br /><span className="text-slate">{a.stream}</span></td>

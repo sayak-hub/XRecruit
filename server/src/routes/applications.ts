@@ -44,7 +44,7 @@ function nextStep(status: string) {
 
 r.get('/drives/:id/applicants', requireRole('tpo', 'coordinator'), (req, res) => {
   const campus = req.user!.role === 'coordinator' ? req.user!.campus : null;
-  const rows = db.prepare(`SELECT a.id, a.status, a.applied_at, a.answers, u.name, u.email, p.roll_no, p.campus, p.stream, p.cgpa, p.work_exp_months
+  const rows = db.prepare(`SELECT a.id, a.status, a.applied_at, a.answers, a.google_link, u.name, u.email, p.roll_no, p.campus, p.stream, p.cgpa, p.work_exp_months
     FROM applications a JOIN users u ON u.id=a.student_id JOIN student_profiles p ON p.user_id=u.id
     WHERE a.drive_id=? ${campus ? 'AND p.campus=?' : ''} ORDER BY a.applied_at`).all(...(campus ? [req.params.id, campus] : [req.params.id])) as any[];
   res.json(rows.map((a) => ({ ...a, answers: JSON.parse(a.answers), interviews: interviews(a.id) })));

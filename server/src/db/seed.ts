@@ -44,12 +44,12 @@ export function seed() {
     mahi: drive({ company: 'Mahindra Finance', role: 'Credit Analyst', location: 'Chennai', ctc: '8 LPA', description: 'Assess rural and semi-urban credit proposals.', opens: -35 * D, deadline: -26 * D, date: -20 * D, completed: true, streams: ['Finance'], fields: [] }),
   };
 
-  const addApp = db.prepare('INSERT INTO applications (drive_id, student_id, status, answers, applied_at) VALUES (?,?,?,?,?)');
+  const addApp = db.prepare('INSERT INTO applications (drive_id, student_id, status, answers, google_link, applied_at) VALUES (?,?,?,?,?,?)');
   const addHist = db.prepare('INSERT INTO status_history (application_id, status, changed_at) VALUES (?,?,?)');
   const addInt = db.prepare('INSERT INTO interviews (application_id, kind, campus, start_at, end_at, panel, link) VALUES (?,?,?,?,?,?,?)');
   const order = ['Applied', 'Shortlisted', 'Aptitude', 'PI', 'Selected'];
   const apply = (driveId: number, studentId: number, status: string, daysAgo: number) => {
-    const id = Number(addApp.run(driveId, studentId, status, JSON.stringify({ 'Why do you want this role?': 'I want to build a career here and my past work matches the role.' }), at(-daysAgo * D)).lastInsertRowid);
+    const id = Number(addApp.run(driveId, studentId, status, JSON.stringify({ 'Why do you want this role?': 'I want to build a career here and my past work matches the role.' }), `https://drive.google.com/file/d/demo-resume-${studentId}/view`, at(-daysAgo * D)).lastInsertRowid);
     const upto = status === 'Rejected' ? 1 : order.indexOf(status) + 1;
     order.slice(0, upto).forEach((s, i) => addHist.run(id, s, at(-(daysAgo - i * 0.5) * D)));
     if (status === 'Rejected') addHist.run(id, 'Rejected', at(-(daysAgo - 1) * D));

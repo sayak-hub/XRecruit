@@ -19,6 +19,7 @@ export default function MyApplications() {
               </div>
               <div className="my-6 overflow-x-auto"><div className="min-w-[460px]"><StatusTrack status={a.status} history={a.history} /></div></div>
               <p className="rounded-md bg-blush px-3 py-2 text-sm"><span className="font-semibold">Next: </span>{a.next_step}</p>
+              {a.google_link && <p className="mt-3 text-sm"><span className="text-slate">Your Google link: </span><a className="btn-text break-all" href={a.google_link} target="_blank" rel="noreferrer noopener">{a.google_link}</a></p>}
               {a.interviews.length > 0 && (
                 <ul className="mt-4 divide-y divide-rule border-t border-rule">
                   {a.interviews.map((i: any) => (

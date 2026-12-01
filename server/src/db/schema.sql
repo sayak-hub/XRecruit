@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS applications (
   student_id INTEGER NOT NULL REFERENCES users(id),
   status TEXT NOT NULL DEFAULT 'Applied',
   answers TEXT NOT NULL DEFAULT '{}',
+  google_link TEXT,
   applied_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE (drive_id, student_id)
 );

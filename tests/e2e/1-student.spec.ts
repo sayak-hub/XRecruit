@@ -51,6 +51,12 @@ test.describe('student flows', () => {
     await page.getByRole('button', { name: 'Submit application' }).click(); // required answer is empty
     await expect(page).toHaveURL(/\/drives\/1$/);
     await page.getByLabel('Why do you want this role?').fill('The rotation across brand and sales fits my background.');
+    await page.getByRole('button', { name: 'Submit application' }).click(); // Google link is empty
+    await expect(page).toHaveURL(/\/drives\/1$/);
+    await page.getByLabel('Google link').fill('https://example.com/resume');
+    await page.getByRole('button', { name: 'Submit application' }).click();
+    await expect(page.getByRole('alert')).toContainText('valid Google link');
+    await page.getByLabel('Google link').fill('https://drive.google.com/file/d/abc123/view');
     await page.getByRole('button', { name: 'Submit application' }).click();
     await expect(page.getByText('You have applied')).toBeVisible();
     await page.getByRole('link', { name: 'See progress' }).click();
@@ -58,6 +64,16 @@ test.describe('student flows', () => {
     const card = page.getByRole('listitem').filter({ hasText: 'Management Trainee' });
     await expect(card.getByText('Wait for the shortlist')).toBeVisible();
     await expect(card.getByLabel('Progress: Applied')).toBeVisible();
+    await expect(card.getByRole('link', { name: 'https://drive.google.com/file/d/abc123/view' })).toBeVisible();
+  });
+
+  test('drive page offers a sample JD as a PDF download', async ({ page }) => {
+    await login(page, 'student@xime.edu.in');
+    await page.getByRole('link', { name: /Management Trainee/ }).click();
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download JD (PDF)' }).click()]);
+    expect(dl.suggestedFilename()).toBe('JD-Hindustan-Unilever-Management-Trainee.pdf');
+    const path = await dl.path();
+    expect((await import('node:fs')).readFileSync(path!).subarray(0, 5).toString()).toBe('%PDF-');
   });
 
   test('interview details and next step show for a drive in progress', async ({ page }) => {

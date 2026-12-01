@@ -18,6 +18,7 @@
     "multer": "^1.4.5-lts.1",
     "node-cron": "^3.0.3",
     "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.20.2",
     "xlsx": "^0.18.5",
     "xrecruit": "file:.."
   },
@@ -30,6 +31,7 @@
     "@types/multer": "^1.4.12",
     "@types/node": "^22.7.0",
     "@types/node-cron": "^3.0.11",
+    "@types/pdfkit": "^0.17.7",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
   }

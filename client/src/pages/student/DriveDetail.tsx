@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api } from '../../api';
+import { api, download } from '../../api';
 import { fmtDate, fmtDateTime, monthsToText, timeLeft } from '../../format';
 import { ErrorNote, Field, Spinner, StatusChip, useLoad, useToast } from '../../components/ui';
 import { ResumeMatch, RoleSummary } from '../../components/RoleInsights';
@@ -9,6 +9,7 @@ export default function DriveDetail() {
   const { id } = useParams();
   const { data: d, error, loading, reload } = useLoad(() => api(`/drives/${id}`), [id]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [googleLink, setGoogleLink] = useState('');
   const [err, setErr] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [toast, toastNode] = useToast();
@@ -19,10 +20,13 @@ export default function DriveDetail() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setErr([]); setBusy(true);
-    try { await api(`/drives/${d.id}/apply`, { method: 'POST', body: { answers } }); toast('Application sent. Track it under My applications.'); reload(); }
+    try { await api(`/drives/${d.id}/apply`, { method: 'POST', body: { answers, google_link: googleLink.trim() } }); toast('Application sent. Track it under My applications.'); reload(); }
     catch (x: any) { setErr([x.message, ...(x.data?.reasons || [])]); }
     finally { setBusy(false); }
   };
+
+  const jdName = `JD-${d.company}-${d.role}`.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+  const getJd = () => download(`/drives/${d.id}/jd.pdf`, jdName).then(() => toast('Job description downloaded.')).catch((e) => toast(e.message));
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
@@ -30,6 +34,7 @@ export default function DriveDetail() {
         <Link to="/" className="btn-text">Back to drives</Link>
         <h1 className="mt-3 text-3xl font-bold">{d.role}</h1>
         <p className="text-lg text-slate">{d.company}{d.location ? `, ${d.location}` : ''}</p>
+        <button type="button" className="btn-quiet mt-3" onClick={getJd}>Download JD (PDF)</button>
         <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-rule py-5 sm:grid-cols-4">
           <div><dt className="text-sm text-slate">Pay</dt><dd className="font-semibold">{d.ctc || 'Not shared'}</dd></div>
           <div><dt className="text-sm text-slate">Apply by</dt><dd className="font-semibold">{fmtDate(d.deadline)}</dd></div>
@@ -76,6 +81,9 @@ export default function DriveDetail() {
                 <textarea className="input min-h-20" required={f.required} value={answers[f.label] || ''} onChange={(e) => setAnswers({ ...answers, [f.label]: e.target.value })} />
               </Field>
             ))}
+            <Field label="Google link to your resume or portfolio" hint="Paste a Google Drive, Docs or Sites link. Set sharing to 'Anyone with the link can view' so the placement team can open it.">
+              <input className="input" type="url" required value={googleLink} onChange={(e) => setGoogleLink(e.target.value)} placeholder="https://drive.google.com/..." />
+            </Field>
             {err.length > 0 && <ErrorNote>{err.map((x) => <span key={x} className="block">{x}</span>)}</ErrorNote>}
             <button className="btn-primary w-full" disabled={busy}>{busy ? 'Sending…' : 'Submit application'}</button>
           </form>

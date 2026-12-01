@@ -25,6 +25,12 @@ test.describe('placement team flows', () => {
     await expect(page.getByText('Product Associate')).toBeVisible();
   });
 
+  test('download a sample JD from the drives list', async ({ page }) => {
+    await login(page, 'tpo@xime.edu.in');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('row', { name: /Category Manager/ }).getByRole('button', { name: /Download JD/ }).click()]);
+    expect(dl.suggestedFilename()).toBe('JD-Flipkart-Category-Manager.pdf');
+  });
+
   test('validation: deadline before opening time is rejected', async ({ page }) => {
     await login(page, 'tpo@xime.edu.in');
     await page.goto('/drives/new');
@@ -41,6 +47,7 @@ test.describe('placement team flows', () => {
     await page.getByRole('row', { name: /Category Manager/ }).getByRole('link', { name: 'Applicants' }).click();
     await expect(page.getByRole('heading', { name: /Category Manager/ })).toBeVisible();
     const demoRow = page.getByRole('row', { name: /Sayak Banerjee/ });
+    await expect(demoRow.getByRole('link', { name: 'Open Google link' })).toHaveAttribute('href', /^https:\/\/drive\.google\.com\//);
     await demoRow.getByLabel(/Status for/).selectOption('Selected');
     await expect(page.getByText('Sayak Banerjee moved to Selected.')).toBeVisible();
     await page.getByRole('button', { name: 'Selected (' }).click();
