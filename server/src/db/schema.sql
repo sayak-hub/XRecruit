@@ -76,3 +76,34 @@ CREATE TABLE IF NOT EXISTS resumes (
   text TEXT NOT NULL,
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS aptitude_scores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  student_id INTEGER NOT NULL REFERENCES users(id),
+  test_name TEXT NOT NULL,
+  taken_on TEXT NOT NULL,
+  quant INTEGER NOT NULL,
+  verbal INTEGER NOT NULL,
+  logical INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  UNIQUE (student_id, test_name)
+);
+CREATE TABLE IF NOT EXISTS trainings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  category TEXT NOT NULL,
+  description TEXT,
+  trainer TEXT,
+  mode TEXT NOT NULL DEFAULT 'Campus',
+  campus TEXT,
+  focus TEXT,
+  start_at TEXT NOT NULL,
+  end_at TEXT NOT NULL,
+  seats INTEGER NOT NULL DEFAULT 60,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS training_registrations (
+  training_id INTEGER NOT NULL REFERENCES trainings(id),
+  student_id INTEGER NOT NULL REFERENCES users(id),
+  registered_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (training_id, student_id)
+);

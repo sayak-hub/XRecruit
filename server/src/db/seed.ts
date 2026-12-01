@@ -1,11 +1,12 @@
 import bcrypt from 'bcryptjs';
 import { db, CAMPUSES, STREAMS } from './connection.js';
+import { seedTrainings } from './seedTrainings.js';
 
 const H = 36e5, D = 24 * H;
 const at = (ms: number) => new Date(Date.now() + ms).toISOString();
 
 export function seed() {
-  db.exec(`DELETE FROM notifications; DELETE FROM interviews; DELETE FROM status_history; DELETE FROM applications; DELETE FROM drives; DELETE FROM student_profiles; DELETE FROM users; DELETE FROM sqlite_sequence;`);
+  db.exec(`DELETE FROM training_registrations; DELETE FROM trainings; DELETE FROM aptitude_scores; DELETE FROM notifications; DELETE FROM interviews; DELETE FROM status_history; DELETE FROM applications; DELETE FROM drives; DELETE FROM student_profiles; DELETE FROM users; DELETE FROM sqlite_sequence;`);
   const hash = bcrypt.hashSync('xime123', 8);
   const addUser = db.prepare('INSERT INTO users (email, password_hash, name, role, campus) VALUES (?,?,?,?,?)');
   const addProfile = db.prepare('INSERT INTO student_profiles (user_id, roll_no, campus, stream, work_exp_months, cgpa, phone) VALUES (?,?,?,?,?,?,?)');
@@ -16,7 +17,7 @@ export function seed() {
   const first = ['Aarav', 'Diya', 'Rohan', 'Ananya', 'Kabir', 'Isha', 'Vikram', 'Neha', 'Arjun', 'Sneha', 'Rahul', 'Pooja', 'Karthik', 'Divya', 'Siddharth', 'Meghna', 'Harsh', 'Lakshmi', 'Nikhil', 'Fatima', 'Varun', 'Anjali', 'Gokul', 'Reshma'];
   const last = ['Menon', 'Iyer', 'Sharma', 'Pillai', 'Reddy', 'Nair', 'Gupta', 'Das', 'Krishnan', 'Joseph', 'Rao', 'Thomas'];
   const students: number[] = [];
-  const demo = Number(addUser.run('student@xime.edu.in', hash, 'Sayak Banerjee', 'student', 'Bengaluru').lastInsertRowid);
+  const demo = Number(addUser.run('student@xime.edu.in', hash, 'Sayak Chakraborty', 'student', 'Bengaluru').lastInsertRowid);
   addProfile.run(demo, 'B26-000', 'Bengaluru', 'Marketing', 24, 7.8, '9800000000');
   students.push(demo);
   first.forEach((f, i) => {
@@ -82,6 +83,7 @@ export function seed() {
   students.slice(0, 14).forEach((s, i) => apply(d.asian, s, i === 0 ? 'Rejected' : ['Selected', 'Rejected', 'Selected', 'Rejected'][i % 4], 38 - (i % 5)));
   students.slice(2, 12).forEach((s, i) => apply(d.mahi, s, ['Selected', 'Rejected', 'Rejected'][i % 3], 33 - (i % 4)));
 
+  seedTrainings();
   console.log('Seeded demo data. All demo passwords are: xime123');
 }
 

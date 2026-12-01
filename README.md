@@ -44,11 +44,21 @@ The red "Ask XRecruit" button (bottom right) answers questions about closing dri
 - Existing databases are upgraded automatically (an `apply_link` column is added on start).
 - New dependency: `pdfkit` in `server/`. Run `npm run setup` once after pulling this version.
 
+## Trainings and aptitude scores
+
+A **Trainings** tab sits beside Profile (students) and in the placement team and coordinator menus.
+
+- **Students:** latest aptitude score out of 100, change since the previous test, standing in their campus and across XIME, a progress chart against the batch average, a breakdown by section (quantitative, verbal, logical) with the weakest section flagged, and all attempts. Below that, upcoming training sessions with one-click **Register / Cancel**, seat counts, and **Recommended for you** on sessions that target the weakest section. Students only see sessions for their own campus or for all campuses.
+- **Placement team:** cohort view with score distribution, average per test, section averages, campus-wise table, and a **Students who may need support** list (latest score below 55) showing each student's weakest section and whether they have booked a training. They can **upload scores** (CSV or Excel: `email` or `roll_no`, `test`, `date`, `quant`, `verbal`, `logical`; preview first, re-uploading a test replaces the score) and **publish or delete sessions**. Students are notified of new scores and new sessions.
+- **Coordinators:** the same cohort view limited to their campus, plus session registrations from their campus. Read only.
+- **Applicants list:** a new Aptitude column shows each applicant's latest score, so shortlisting decisions can use it.
+- Demo scores are seeded. Existing databases get the new tables and demo data automatically on the next start.
+
 ## Tests
 
 ```bash
 npx playwright install chromium
-npm test           # 27 end-to-end tests; any console error or failed API call fails a test
+npm test           # 31 end-to-end tests; any console error or failed API call fails a test
 ```
 
 If Playwright cannot download its own browser, set `PW_CHROMIUM_PATH` to a local Chromium and, if needed, `PW_CHROMIUM_ARGS=--no-sandbox`.

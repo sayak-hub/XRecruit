@@ -47,15 +47,15 @@ test.describe('placement team flows', () => {
     await login(page, 'tpo@xime.edu.in');
     await page.getByRole('row', { name: /Category Manager/ }).getByRole('link', { name: 'Applicants' }).click();
     await expect(page.getByRole('heading', { name: /Category Manager/ })).toBeVisible();
-    const demoRow = page.getByRole('row', { name: /Sayak Banerjee/ });
+    const demoRow = page.getByRole('row', { name: /Sayak Chakraborty/ });
     await demoRow.getByLabel(/Status for/).selectOption('Selected');
-    await expect(page.getByText('Sayak Banerjee moved to Selected.')).toBeVisible();
+    await expect(page.getByText('Sayak Chakraborty moved to Selected.')).toBeVisible();
     await page.getByRole('button', { name: 'Selected (' }).click();
-    await expect(page.getByRole('row', { name: /Sayak Banerjee/ })).toBeVisible();
+    await expect(page.getByRole('row', { name: /Sayak Chakraborty/ })).toBeVisible();
     await page.getByRole('button', { name: 'All' }).click();
 
     // Book a slot that overlaps the student's existing PI (two days ahead 10:00-10:45 UTC): same-student clash.
-    await page.getByRole('row', { name: /Sayak Banerjee/ }).getByRole('button', { name: 'Schedule' }).click();
+    await page.getByRole('row', { name: /Sayak Chakraborty/ }).getByRole('button', { name: 'Schedule' }).click();
     const dlg = page.getByRole('dialog');
     const start = await page.evaluate(() => { const d = new Date(); d.setUTCDate(d.getUTCDate() + 2); d.setUTCHours(10, 15, 0, 0); return d.getTime(); });
     const f = (ms: number) => { const d = new Date(ms); const p = (n: number) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };

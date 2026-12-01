@@ -5,9 +5,9 @@ import { api } from '../api';
 import ChatWidget from './ChatWidget';
 
 const NAV = {
-  student: [['/', 'Drives'], ['/applications', 'My applications'], ['/schedule', 'Schedule'], ['/profile', 'Profile']],
-  tpo: [['/', 'Drives'], ['/analytics', 'Analytics']],
-  coordinator: [['/', 'Campus overview'], ['/drives', 'Drives']],
+  student: [['/', 'Drives'], ['/applications', 'My applications'], ['/schedule', 'Schedule'], ['/profile', 'Profile'], ['/trainings', 'Trainings']],
+  tpo: [['/', 'Drives'], ['/analytics', 'Analytics'], ['/trainings', 'Trainings']],
+  coordinator: [['/', 'Campus overview'], ['/drives', 'Drives'], ['/trainings', 'Trainings']],
 } as const;
 
 export function Wordmark({ light = false, size = 'md' }: { light?: boolean; size?: 'md' | 'lg' }) {

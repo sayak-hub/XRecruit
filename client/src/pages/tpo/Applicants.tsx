@@ -66,8 +66,8 @@ export default function Applicants() {
       {error && <ErrorNote>{error}</ErrorNote>}
       {loading ? <Spinner /> : !rows.length ? <Empty title="No applicants here">Applications will be listed as students submit them.</Empty> : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-left text-sm">
-            <thead><tr className="border-b border-rule text-slate"><th className="py-2 pr-3 font-medium">Student</th><th className="py-2 pr-3 font-medium">Campus and stream</th><th className="py-2 pr-3 font-medium">CGPA</th><th className="py-2 pr-3 font-medium">Experience</th><th className="py-2 pr-3 font-medium">Status</th>{isTpo && <th className="py-2 font-medium"><span className="sr-only">Schedule</span></th>}</tr></thead>
+          <table className="w-full min-w-[820px] text-left text-sm">
+            <thead><tr className="border-b border-rule text-slate"><th className="py-2 pr-3 font-medium">Student</th><th className="py-2 pr-3 font-medium">Campus and stream</th><th className="py-2 pr-3 font-medium">CGPA</th><th className="py-2 pr-3 font-medium">Aptitude</th><th className="py-2 pr-3 font-medium">Experience</th><th className="py-2 pr-3 font-medium">Status</th>{isTpo && <th className="py-2 font-medium"><span className="sr-only">Schedule</span></th>}</tr></thead>
             <tbody>
               {rows.map((a) => (
                 <tr key={a.id} className="border-b border-rule align-top">
@@ -76,6 +76,7 @@ export default function Applicants() {
                   </td>
                   <td className="py-3 pr-3">{a.campus}<br /><span className="text-slate">{a.stream}</span></td>
                   <td className="py-3 pr-3">{a.cgpa}</td>
+                  <td className="py-3 pr-3">{a.aptitude == null ? <span className="text-slate">Not tested</span> : <span className={`font-semibold ${a.aptitude >= 70 ? 'text-ok' : a.aptitude < 55 ? 'text-warn' : ''}`}>{a.aptitude}<span className="font-normal text-slate">/100</span></span>}</td>
                   <td className="py-3 pr-3">{monthsToText(a.work_exp_months)}</td>
                   <td className="py-3 pr-3">{isTpo ? <select aria-label={`Status for ${a.name}`} className="input !w-auto !py-1" value={a.status} onChange={(e) => change(a, e.target.value)}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select> : <StatusChip status={a.status} />}
                     {a.interviews.length > 0 && <p className="mt-1 text-xs text-slate">{a.interviews[a.interviews.length - 1].kind}: {fmtDateTime(a.interviews[a.interviews.length - 1].start_at)}</p>}</td>

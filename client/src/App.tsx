@@ -13,6 +13,9 @@ import CreateDrive from './pages/tpo/CreateDrive';
 import Applicants from './pages/tpo/Applicants';
 import ShortlistUpload from './pages/tpo/ShortlistUpload';
 import Analytics from './pages/tpo/Analytics';
+import StudentTrainings from './pages/student/Trainings';
+import StaffTrainings from './pages/tpo/Trainings';
+import AptitudeUpload from './pages/tpo/AptitudeUpload';
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -27,6 +30,7 @@ export default function App() {
           <Route path="/applications" element={<MyApplications />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/trainings" element={<StudentTrainings />} />
         </>)}
         {user?.role === 'tpo' && (<>
           <Route path="/" element={<TpoDashboard />} />
@@ -34,10 +38,13 @@ export default function App() {
           <Route path="/drives/:id/applicants" element={<Applicants />} />
           <Route path="/drives/:id/shortlist" element={<ShortlistUpload />} />
           <Route path="/analytics" element={<Analytics />} />
+          <Route path="/trainings" element={<StaffTrainings />} />
+          <Route path="/trainings/upload" element={<AptitudeUpload />} />
         </>)}
         {user?.role === 'coordinator' && (<>
           <Route path="/" element={<Analytics />} />
           <Route path="/drives" element={<TpoDashboard />} />
+          <Route path="/trainings" element={<StaffTrainings />} />
           <Route path="/drives/:id/applicants" element={<Applicants />} />
         </>)}
       </Route>
