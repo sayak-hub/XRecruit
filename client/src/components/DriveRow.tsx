@@ -8,11 +8,12 @@ export default function DriveRow({ d }: { d: any }) {
   const ineligible = d.eligibility && !d.eligibility.eligible;
   return (
     <li>
-      <Link to={`/drives/${d.id}`} className="grid grid-cols-[88px_1fr] gap-4 border-b border-rule py-4 hover:bg-blush sm:grid-cols-[110px_1fr_auto] sm:px-3">
-        <div className="border-l-4 pl-3" style={{ borderColor: done ? '#EADFE0' : !upcoming && left.urgent ? '#B01E2F' : '#D9C9CB' }}>
+      <Link to={`/drives/${d.id}`} className="group mb-3 grid grid-cols-[88px_1fr] gap-4 rounded-xl border border-rule bg-white p-4 transition-colors hover:border-crimson/40 hover:bg-blush sm:grid-cols-[110px_auto_1fr_auto]">
+        <div className="border-l-4 pl-3" style={{ borderColor: done ? '#EADFE0' : !upcoming && left.urgent ? '#ED1B24' : '#D9C9CB' }}>
           <p className="font-display text-lg font-bold leading-tight">{upcoming ? 'Opens' : done ? 'Ended' : left.closed ? 'Closed' : left.text.split(' ')[0]}</p>
           <p className={`text-xs ${!upcoming && !done && left.urgent ? 'font-semibold text-crimson' : 'text-slate'}`}>{upcoming ? fmtDate(d.opens_at) : done ? fmtDate(d.deadline) : left.closed ? fmtDate(d.deadline) : left.text.split(' ').slice(1).join(' ')}</p>
         </div>
+        <span aria-hidden className="hidden h-12 w-12 items-center justify-center rounded-lg bg-crimson-tint font-display text-xl font-bold text-crimson-deep sm:flex">{d.company?.[0]?.toUpperCase()}</span>
         <div className="min-w-0">
           <p className="font-display text-lg font-semibold leading-snug">{d.role} <span className="font-normal text-slate">at {d.company}</span></p>
           <p className="mt-0.5 text-sm text-slate">{[d.location, d.ctc, monthsToText(d.min_work_exp_months)].filter(Boolean).join(', ')}</p>

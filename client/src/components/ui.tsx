@@ -11,7 +11,7 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
 export function PageHead({ title, sub, action }: { title: string; sub?: string; action?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div><h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>{sub && <p className="mt-1 text-slate">{sub}</p>}</div>
+      <div className="border-l-4 border-xime pl-4"><h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>{sub && <p className="mt-1 text-slate">{sub}</p>}</div>
       {action}
     </div>
   );
@@ -21,8 +21,8 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 }
 
 const statusStyle: Record<string, string> = {
-  Applied: 'bg-blush text-slate', Shortlisted: 'bg-crimson-tint text-crimson-deep', Aptitude: 'bg-crimson-tint text-crimson-deep',
-  PI: 'bg-crimson-tint text-crimson-deep', Selected: 'bg-green-50 text-ok', Rejected: 'bg-gray-100 text-slate',
+  Applied: 'bg-gray-100 text-ink', Shortlisted: 'bg-crimson-tint text-crimson-deep', Aptitude: 'bg-crimson-tint text-crimson-deep',
+  PI: 'bg-crimson text-white', Selected: 'bg-green-100 text-ok', Rejected: 'bg-gray-100 text-slate',
 };
 export const StatusChip = ({ status }: { status: string }) => <span className={`chip ${statusStyle[status] || statusStyle.Applied}`}>{status}</span>;
 

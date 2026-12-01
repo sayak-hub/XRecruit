@@ -9,8 +9,14 @@ const NAV = {
   coordinator: [['/', 'Campus overview'], ['/drives', 'Drives']],
 } as const;
 
-export function Wordmark({ light = false }: { light?: boolean }) {
-  return <span className={`font-display text-xl font-bold tracking-tight ${light ? 'text-white' : 'text-ink'}`}>X<span className={light ? 'text-white' : 'text-crimson'}>Recruit</span></span>;
+export function Wordmark({ light = false, size = 'md' }: { light?: boolean; size?: 'md' | 'lg' }) {
+  return (
+    <span className="inline-flex items-center gap-3">
+      <img src={light ? '/xime-mark-white.png' : '/xime-mark.png'} alt="XIME" className={size === 'lg' ? 'h-11 w-auto' : 'h-7 w-auto'} />
+      <span aria-hidden className={`h-6 w-px ${light ? 'bg-white/40' : 'bg-rule'}`} />
+      <span className={`font-display font-bold tracking-tight ${size === 'lg' ? 'text-2xl' : 'text-lg'} ${light ? 'text-white' : 'text-ink'}`}>XRecruit</span>
+    </span>
+  );
 }
 
 function Bell() {
@@ -45,12 +51,13 @@ export default function Layout() {
   const nav = useNavigate();
   const items = NAV[user!.role];
   return (
-    <div className="min-h-screen bg-white">
+    <div className="flex min-h-screen flex-col bg-white">
+      <div aria-hidden className="h-1.5 bg-xime" />
       <header className="sticky top-0 z-30 border-b border-rule bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
           <NavLink to="/" aria-label="XRecruit home"><Wordmark /></NavLink>
           <nav aria-label="Main" className="ml-2 hidden gap-1 sm:flex">
-            {items.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `rounded-md px-3 py-1.5 text-sm font-semibold ${isActive ? 'bg-crimson-tint text-crimson-deep' : 'text-slate hover:text-ink'}`}>{label}</NavLink>)}
+            {items.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `rounded-md px-3 py-1.5 text-sm font-semibold ${isActive ? 'bg-crimson text-white' : 'text-slate hover:bg-blush hover:text-ink'}`}>{label}</NavLink>)}
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <Bell />
@@ -59,10 +66,16 @@ export default function Layout() {
           </div>
         </div>
         <nav aria-label="Main mobile" className="flex gap-1 overflow-x-auto border-t border-rule px-3 py-1.5 sm:hidden">
-          {items.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-semibold ${isActive ? 'bg-crimson-tint text-crimson-deep' : 'text-slate'}`}>{label}</NavLink>)}
+          {items.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-semibold ${isActive ? 'bg-crimson text-white' : 'text-slate'}`}>{label}</NavLink>)}
         </nav>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8"><Outlet /></main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8"><Outlet /></main>
+      <footer className="border-t border-rule bg-blush">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5">
+          <img src="/xime-logo.png" alt="XIME, Shaping Future Leaders" className="h-12 w-auto" />
+          <p className="max-w-sm text-sm text-slate">XRecruit keeps every placement drive for Bengaluru, Chennai and Kochi in one place. Questions? Contact the XIME placement office.</p>
+        </div>
+      </footer>
     </div>
   );
 }

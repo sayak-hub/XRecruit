@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        crimson: { DEFAULT: '#B01E2F', deep: '#7E1220', tint: '#FBEDEE' },
-        ink: '#241A1C', slate: '#6E6366', rule: '#EADFE0', blush: '#FBF6F6',
+        crimson: { DEFAULT: '#D3151F', deep: '#9F0F18', tint: '#FEEEEF' }, xime: '#ED1B24',
+        ink: '#231B1C', slate: '#6B6164', rule: '#EBE1E2', blush: '#FBF5F5',
         ok: '#1F7A4D', warn: '#A86400',
       },
       fontFamily: {
