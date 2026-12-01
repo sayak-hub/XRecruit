@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color: #241A1C; background: #fff; }
+  body { @apply font-sans antialiased; font-size: 15px; line-height: 1.55; }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid #B01E2F; outline-offset: 2px; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-crimson text-white hover:bg-crimson-deep; }
+  .btn-quiet { @apply btn border border-rule bg-white text-ink hover:bg-blush; }
+  .btn-text { @apply text-sm font-semibold text-crimson hover:underline; }
+  .input { @apply w-full rounded-md border border-rule bg-white px-3 py-2 text-sm text-ink placeholder:text-slate/70 focus:border-crimson; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
+
+/* The transit line: one orchestrated moment, played when a status track first appears. */
+@keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.track-fill { transform-origin: left; animation: run .7s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .track-fill { animation: none; } }

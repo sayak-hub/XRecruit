@@ -1,0 +1,17 @@
+{
+  "name": "xrecruit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "XRecruit - placement drive tracking for XIME's three campuses",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "seed": "npm run seed --prefix server",
+    "dev": "concurrently -n api,web -c red,gray \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "concurrently": "^9.0.1"
+  }
+}
