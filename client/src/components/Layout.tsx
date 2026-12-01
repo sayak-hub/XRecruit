@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api';
+import ChatWidget from './ChatWidget';
 
 const NAV = {
   student: [['/', 'Drives'], ['/applications', 'My applications'], ['/schedule', 'Schedule'], ['/profile', 'Profile']],
@@ -70,6 +71,7 @@ export default function Layout() {
         </nav>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8"><Outlet /></main>
+      <ChatWidget />
       <footer className="border-t border-rule bg-blush">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5">
           <img src="/xime-logo.png" alt="XIME, Shaping Future Leaders" className="h-12 w-auto" />
