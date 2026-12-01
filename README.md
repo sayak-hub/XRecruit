@@ -107,6 +107,30 @@ renders the returned data for the signed-in user's role.
 
 ------------------------------------------------------------------------
 
+## Project structure
+
+XRecruit/
+├── client/
+│   ├── public/              # Static assets and XIME branding
+│   └── src/
+│       ├── components/      # Shared UI, layout, chat, resume and role insights
+│       ├── context/         # Authentication context
+│       ├── pages/
+│       │   ├── student/     # Student workflows
+│       │   └── tpo/         # Placement team and coordinator workflows
+│       └── styles/
+├── server/
+│   └── src/
+│       ├── db/              # SQLite connection, schema and seed data
+│       ├── middleware/      # Authentication middleware
+│       ├── routes/          # API route modules
+│       └── services/        # Eligibility, chat, resume/JD, reminders and calendar logic
+├── tests/
+│   └── e2e/                 # Playwright end-to-end tests
+├── package.json
+├── playwright.config.ts
+└── README.md
+
 ## Getting started
 
 ### Requirements
