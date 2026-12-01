@@ -89,21 +89,21 @@ API. The backend routes validate requests, apply authentication and
 business logic, and read or update data in SQLite. The frontend then
 renders the returned data for the signed-in user's role.
 
-## Technology stack
+## Technology Stack
 
-  Area                         Technology
-  ---------------------------- --------------------------------------
-  Frontend                     React 18, TypeScript, Vite
-  Navigation                   React Router
-  Styling                      Tailwind CSS
-  Charts                       Recharts
-  Backend                      Node.js, Express, TypeScript
-  Database                     SQLite (`better-sqlite3`)
-  Authentication               JWT and bcryptjs
-  Resume/document processing   Multer, `pdf-parse`, Mammoth, PDFKit
-  Spreadsheet import           `xlsx`
-  Scheduled jobs               `node-cron`
-  Browser testing              Playwright
+| Area | Technology |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite |
+| **Navigation** | React Router |
+| **Styling** | Tailwind CSS |
+| **Charts** | Recharts |
+| **Backend** | Node.js, Express, TypeScript |
+| **Database** | SQLite (`better-sqlite3`) |
+| **Authentication** | JWT, bcryptjs |
+| **Resume / Document Processing** | Multer, pdf-parse, Mammoth, PDFKit |
+| **Spreadsheet Import** | xlsx |
+| **Scheduled Jobs** | node-cron |
+| **Browser Testing** | Playwright |
 
 ------------------------------------------------------------------------
 
