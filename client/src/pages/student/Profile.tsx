@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { api } from '../../api';
 import { useAuth } from '../../context/AuthContext';
 import { ErrorNote, Field, PageHead, useLoad, useToast } from '../../components/ui';
+import ResumeSection from '../../components/ResumeSection';
 
 export default function Profile() {
   const { user, profile, refresh } = useAuth();
@@ -30,6 +31,7 @@ export default function Profile() {
         {err && <ErrorNote>{err}</ErrorNote>}
         <button className="btn-primary">Save profile</button>
       </form>
+      <ResumeSection toast={toast} />
       {toastNode}
     </>
   );

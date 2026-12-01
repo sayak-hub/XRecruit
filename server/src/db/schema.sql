@@ -69,3 +69,9 @@ CREATE TABLE IF NOT EXISTS notifications (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE (user_id, dedupe_key)
 );
+CREATE TABLE IF NOT EXISTS resumes (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id),
+  filename TEXT,
+  text TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { api } from '../../api';
 import { fmtDate, fmtDateTime, monthsToText, timeLeft } from '../../format';
 import { ErrorNote, Field, Spinner, StatusChip, useLoad, useToast } from '../../components/ui';
+import { ResumeMatch, RoleSummary } from '../../components/RoleInsights';
 
 export default function DriveDetail() {
   const { id } = useParams();
@@ -37,6 +38,7 @@ export default function DriveDetail() {
         </dl>
         <h2 className="mt-8 text-xl font-bold">About the role</h2>
         <p className="mt-2 max-w-prose whitespace-pre-line">{d.description}</p>
+        <RoleSummary driveId={d.id} />
         <h2 className="mt-8 text-xl font-bold">Who can apply</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>Streams: {d.streams.length ? d.streams.join(', ') : 'all streams'}</li>
@@ -44,6 +46,7 @@ export default function DriveDetail() {
           <li>Minimum CGPA: {d.min_cgpa || 'none'}</li>
           <li>{monthsToText(d.min_work_exp_months)}</li>
         </ul>
+        <ResumeMatch driveId={d.id} />
       </article>
 
       <aside className="h-fit rounded-xl border border-rule p-5 lg:sticky lg:top-24">
