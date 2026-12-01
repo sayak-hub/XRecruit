@@ -102,7 +102,8 @@ export function buildJdPdf(d: any): Promise<Buffer> {
     bullets([`Pay: ${d.ctc || 'shared at the offer stage'}`, 'Structured onboarding and a mentor in the first 90 days', 'Training and a clear growth path']);
 
     heading('How to apply');
-    para('Open this drive on XRecruit and submit your application before the deadline. You will need to share a Google link (Drive, Docs or Sites) to your resume or portfolio, with access set to "Anyone with the link can view".');
+    if (d.apply_link) para('Open this drive on XRecruit and choose "Apply via Google Form". Fill in the form before the deadline, then come back to XRecruit and click "I have applied" so your application can be tracked.');
+    else para('Open this drive on XRecruit and submit your application before the deadline.');
     if (c.questions.length) { doc.moveDown(0.4); para('You will also answer:'); doc.moveDown(0.2); bullets(c.questions); }
 
     // Footer on every page (margins zeroed so the footer does not trigger a new page)

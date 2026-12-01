@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS drives (
   streams TEXT NOT NULL DEFAULT '[]',
   campuses TEXT NOT NULL DEFAULT '[]',
   form_fields TEXT NOT NULL DEFAULT '[]',
+  apply_link TEXT,
   completed INTEGER NOT NULL DEFAULT 0,
   created_by INTEGER REFERENCES users(id),
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
@@ -40,7 +41,6 @@ CREATE TABLE IF NOT EXISTS applications (
   student_id INTEGER NOT NULL REFERENCES users(id),
   status TEXT NOT NULL DEFAULT 'Applied',
   answers TEXT NOT NULL DEFAULT '{}',
-  google_link TEXT,
   applied_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE (drive_id, student_id)
 );

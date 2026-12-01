@@ -79,13 +79,15 @@ r.post('/drives', requireRole('tpo'), (req, res) => {
   if (new Date(b.deadline) <= new Date(opens)) return res.status(400).json({ error: 'The deadline must be after the opening time.' });
   const streams = (b.streams || []).filter((s: string) => STREAMS.includes(s as any));
   const campuses = (b.campuses || []).filter((c: string) => CAMPUSES.includes(c as any));
+  const applyLink = String(b.apply_link ?? '').trim();
+  if (applyLink && !isGoogleLink(applyLink)) return res.status(400).json({ error: 'Add a valid Google Form link. It must start with https:// and be a Google link.' });
   const fields = (b.form_fields || []).filter((f: any) => f?.label?.trim()).map((f: any) => ({ label: f.label.trim(), required: !!f.required }));
-  const info = db.prepare(`INSERT INTO drives (company, role, location, ctc, description, opens_at, deadline, drive_date, min_cgpa, min_work_exp_months, streams, campuses, form_fields, created_by)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+  const info = db.prepare(`INSERT INTO drives (company, role, location, ctc, description, opens_at, deadline, drive_date, min_cgpa, min_work_exp_months, streams, campuses, form_fields, apply_link, created_by)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
     b.company.trim(), b.role.trim(), b.location || null, b.ctc || null, b.description.trim(), opens,
     new Date(b.deadline).toISOString(), b.drive_date ? new Date(b.drive_date).toISOString() : null,
     Number(b.min_cgpa) || 0, Number(b.min_work_exp_months) || 0,
-    JSON.stringify(streams), JSON.stringify(campuses), JSON.stringify(fields), req.user!.id);
+    JSON.stringify(streams), JSON.stringify(campuses), JSON.stringify(fields), applyLink || null, req.user!.id);
   res.status(201).json(shape(db.prepare('SELECT * FROM drives WHERE id=?').get(info.lastInsertRowid), req.user!));
 });
 
@@ -103,13 +105,11 @@ r.post('/drives/:id/apply', requireRole('student'), (req, res) => {
   if (s.application) return res.status(409).json({ error: 'You have already applied to this drive.' });
   if (!s.eligibility.eligible) return res.status(403).json({ error: 'You are not eligible for this drive.', reasons: s.eligibility.reasons });
   const answers = req.body?.answers || {};
-  const googleLink = String(req.body?.google_link ?? '').trim();
-  if (!googleLink) return res.status(400).json({ error: 'Add a Google link to your resume or portfolio.' });
-  if (!isGoogleLink(googleLink)) return res.status(400).json({ error: 'Add a valid Google link (Drive, Docs or Sites). It must start with https://.' });
-  const missing = s.form_fields.filter((f: any) => f.required && !String(answers[f.label] ?? '').trim()).map((f: any) => f.label);
+  // Drives that apply through a Google Form have no in-app questions: the student confirms they have applied.
+  const missing = d.apply_link ? [] : s.form_fields.filter((f: any) => f.required && !String(answers[f.label] ?? '').trim()).map((f: any) => f.label);
   if (missing.length) return res.status(400).json({ error: `Answer required: ${missing.join(', ')}.` });
   const tx = db.transaction(() => {
-    const info = db.prepare('INSERT INTO applications (drive_id, student_id, answers, google_link) VALUES (?,?,?,?)').run(d.id, req.user!.id, JSON.stringify(answers), googleLink);
+    const info = db.prepare('INSERT INTO applications (drive_id, student_id, answers) VALUES (?,?,?)').run(d.id, req.user!.id, JSON.stringify(d.apply_link ? {} : answers));
     db.prepare('INSERT INTO status_history (application_id, status) VALUES (?,?)').run(info.lastInsertRowid, 'Applied');
     return info.lastInsertRowid;
   });

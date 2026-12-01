@@ -19,6 +19,7 @@ test.describe('placement team flows', () => {
     await page.getByLabel('Apply by').fill(toLocalIso(5 * 864e5));
     await page.getByText('Business Analytics', { exact: true }).click();
     await page.getByLabel('Question 1').fill('Link to a project you are proud of');
+    await page.getByLabel('Google Form link').fill('https://forms.gle/zohoProductAssociate');
     await page.getByRole('button', { name: 'Publish drive' }).click();
     await expect(page.getByRole('heading', { name: 'Product Associate, Zoho' })).toBeVisible();
     await page.getByRole('link', { name: 'Back to drives' }).click();
@@ -47,7 +48,6 @@ test.describe('placement team flows', () => {
     await page.getByRole('row', { name: /Category Manager/ }).getByRole('link', { name: 'Applicants' }).click();
     await expect(page.getByRole('heading', { name: /Category Manager/ })).toBeVisible();
     const demoRow = page.getByRole('row', { name: /Sayak Banerjee/ });
-    await expect(demoRow.getByRole('link', { name: 'Open Google link' })).toHaveAttribute('href', /^https:\/\/drive\.google\.com\//);
     await demoRow.getByLabel(/Status for/).selectOption('Selected');
     await expect(page.getByText('Sayak Banerjee moved to Selected.')).toBeVisible();
     await page.getByRole('button', { name: 'Selected (' }).click();

@@ -45,26 +45,32 @@ test.describe('student flows', () => {
     await expect(page.getByRole('button', { name: 'Submit application' })).toHaveCount(0);
   });
 
-  test('apply, then track the application', async ({ page }) => {
+  test('apply through the Google Form, confirm, then track the application', async ({ page }) => {
     await login(page, 'student@xime.edu.in');
     await page.getByRole('link', { name: /Management Trainee/ }).click();
-    await page.getByRole('button', { name: 'Submit application' }).click(); // required answer is empty
-    await expect(page).toHaveURL(/\/drives\/1$/);
-    await page.getByLabel('Why do you want this role?').fill('The rotation across brand and sales fits my background.');
-    await page.getByRole('button', { name: 'Submit application' }).click(); // Google link is empty
-    await expect(page).toHaveURL(/\/drives\/1$/);
-    await page.getByLabel('Google link').fill('https://example.com/resume');
-    await page.getByRole('button', { name: 'Submit application' }).click();
-    await expect(page.getByRole('alert')).toContainText('valid Google link');
-    await page.getByLabel('Google link').fill('https://drive.google.com/file/d/abc123/view');
-    await page.getByRole('button', { name: 'Submit application' }).click();
+    await expect(page.getByRole('link', { name: 'Apply via Google Form' })).toHaveAttribute('href', /^https:\/\/docs\.google\.com\/forms\//);
+    await expect(page.getByLabel('Why do you want this role?')).toHaveCount(0);
+    await page.getByRole('button', { name: 'I have applied' }).click();
     await expect(page.getByText('You have applied')).toBeVisible();
     await page.getByRole('link', { name: 'See progress' }).click();
     await expect(page.getByRole('heading', { name: 'My applications' })).toBeVisible();
     const card = page.getByRole('listitem').filter({ hasText: 'Management Trainee' });
     await expect(card.getByText('Wait for the shortlist')).toBeVisible();
     await expect(card.getByLabel('Progress: Applied')).toBeVisible();
-    await expect(card.getByRole('link', { name: 'https://drive.google.com/file/d/abc123/view' })).toBeVisible();
+  });
+
+  test('drives without a Google Form still use the in-app questions', async ({ page }) => {
+    await login(page, 'student@xime.edu.in');
+    await page.getByRole('link', { name: 'Profile' }).first().click();
+    await page.getByLabel('Stream').selectOption('Operations');
+    await page.getByRole('button', { name: 'Save profile' }).click();
+    await expect(page.getByText('Profile saved')).toBeVisible();
+    await page.getByRole('link', { name: 'Drives' }).first().click();
+    await page.getByRole('link', { name: /Operations Manager/ }).click();
+    await expect(page.getByRole('link', { name: 'Apply via Google Form' })).toHaveCount(0);
+    await page.getByLabel('Why do you want this role?').fill('I enjoy improving how large teams work.');
+    await page.getByRole('button', { name: 'Submit application' }).click();
+    await expect(page.getByText('You have applied')).toBeVisible();
   });
 
   test('drive page offers a sample JD as a PDF download', async ({ page }) => {

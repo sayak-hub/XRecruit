@@ -9,7 +9,6 @@ export default function DriveDetail() {
   const { id } = useParams();
   const { data: d, error, loading, reload } = useLoad(() => api(`/drives/${id}`), [id]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [googleLink, setGoogleLink] = useState('');
   const [err, setErr] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [toast, toastNode] = useToast();
@@ -18,9 +17,9 @@ export default function DriveDetail() {
   if (error || !d) return <ErrorNote>{error || 'Drive not found.'}</ErrorNote>;
   const left = timeLeft(d.deadline);
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault(); setErr([]); setBusy(true);
-    try { await api(`/drives/${d.id}/apply`, { method: 'POST', body: { answers, google_link: googleLink.trim() } }); toast('Application sent. Track it under My applications.'); reload(); }
+  const submit = async (e?: FormEvent) => {
+    e?.preventDefault(); setErr([]); setBusy(true);
+    try { await api(`/drives/${d.id}/apply`, { method: 'POST', body: { answers: d.apply_link ? {} : answers } }); toast('Application sent. Track it under My applications.'); reload(); }
     catch (x: any) { setErr([x.message, ...(x.data?.reasons || [])]); }
     finally { setBusy(false); }
   };
@@ -73,6 +72,19 @@ export default function DriveDetail() {
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate">{d.eligibility.reasons.map((r: string) => <li key={r}>{r}</li>)}</ul>
             <Link to="/profile" className="btn-text mt-3 inline-block">Update your profile</Link>
           </div>
+        ) : d.apply_link ? (
+          <div className="space-y-4">
+            <div><p className="font-display text-lg font-semibold">Apply to {d.company}</p><p className={`text-sm ${left.urgent ? 'font-semibold text-crimson' : 'text-slate'}`}>{left.text}. You meet all requirements.</p></div>
+            <div>
+              <p className="mb-2 text-sm text-slate">Step 1: fill in the Google Form. It opens in a new tab.</p>
+              <a className="btn-primary w-full" href={d.apply_link} target="_blank" rel="noreferrer noopener">Apply via Google Form</a>
+            </div>
+            <div>
+              <p className="mb-2 text-sm text-slate">Step 2: once you have submitted the form, confirm here so XRecruit can track your application.</p>
+              {err.length > 0 && <div className="mb-2"><ErrorNote>{err.map((x) => <span key={x} className="block">{x}</span>)}</ErrorNote></div>}
+              <button type="button" className="btn-quiet w-full" disabled={busy} onClick={() => submit()}>{busy ? 'Saving…' : 'I have applied'}</button>
+            </div>
+          </div>
         ) : (
           <form onSubmit={submit} className="space-y-4">
             <div><p className="font-display text-lg font-semibold">Apply to {d.company}</p><p className={`text-sm ${left.urgent ? 'font-semibold text-crimson' : 'text-slate'}`}>{left.text}. You meet all requirements.</p></div>
@@ -81,9 +93,6 @@ export default function DriveDetail() {
                 <textarea className="input min-h-20" required={f.required} value={answers[f.label] || ''} onChange={(e) => setAnswers({ ...answers, [f.label]: e.target.value })} />
               </Field>
             ))}
-            <Field label="Google link to your resume or portfolio" hint="Paste a Google Drive, Docs or Sites link. Set sharing to 'Anyone with the link can view' so the placement team can open it.">
-              <input className="input" type="url" required value={googleLink} onChange={(e) => setGoogleLink(e.target.value)} placeholder="https://drive.google.com/..." />
-            </Field>
             {err.length > 0 && <ErrorNote>{err.map((x) => <span key={x} className="block">{x}</span>)}</ErrorNote>}
             <button className="btn-primary w-full" disabled={busy}>{busy ? 'Sending…' : 'Submit application'}</button>
           </form>

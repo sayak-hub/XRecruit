@@ -13,7 +13,7 @@ const Check = ({ label, on, toggle }: { label: string; on: boolean; toggle: () =
 export default function CreateDrive() {
   const nav = useNavigate();
   const meta = useLoad(() => api('/meta'));
-  const [f, setF] = useState<any>({ company: '', role: '', location: '', ctc: '', description: '', opens_at: toLocalInput(new Date()), deadline: '', drive_date: '', min_cgpa: '', min_work_exp_months: '0', streams: [], campuses: [] });
+  const [f, setF] = useState<any>({ company: '', role: '', location: '', ctc: '', description: '', opens_at: toLocalInput(new Date()), deadline: '', drive_date: '', min_cgpa: '', min_work_exp_months: '0', apply_link: '', streams: [], campuses: [] });
   const [fields, setFields] = useState<{ label: string; required: boolean }[]>([{ label: 'Why do you want this role?', required: true }]);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -51,6 +51,9 @@ export default function CreateDrive() {
           <Field label="Minimum CGPA"><input className="input" type="number" step="0.1" min="0" max="10" value={f.min_cgpa} onChange={set('min_cgpa')} /></Field>
           <Field label="Minimum work experience (months)"><input className="input" type="number" min="0" value={f.min_work_exp_months} onChange={set('min_work_exp_months')} /></Field>
         </div>
+        <Field label="Google Form link (optional)" hint="If you add one, students apply through this form and then click 'I have applied' on XRecruit. Leave empty to use the questions below.">
+          <input className="input" type="url" placeholder="https://docs.google.com/forms/..." value={f.apply_link} onChange={set('apply_link')} />
+        </Field>
         <fieldset>
           <legend className="label">Application form questions</legend>
           <div className="space-y-2">

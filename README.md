@@ -36,11 +36,12 @@ The red "Ask XRecruit" button (bottom right) answers questions about closing dri
 - **Drive page > Resume match:** a score out of 100 with a breakdown (skills coverage, profile fit, resume quality), what was found, what is missing, and specific edits. It is a guide for the student only and does not affect applications.
 - Works with built-in rules out of the box. With `ANTHROPIC_API_KEY` set, Claude writes the summary and review (the resume text is sent to Anthropic for that check). If the call fails it falls back to the built-in check.
 
-## Sample JD (PDF) and the Google link on applications
+## Sample JD (PDF) and applying through a Google Form
 
-- **Download JD:** every drive has a sample job description as a PDF. Students get a **Download JD (PDF)** button on the drive page; the placement team and coordinators get **Download JD** on each row of the Drives list. The PDF is built on the server from the drive's own details (role, company, pay, dates, eligibility, what you will do, what we look for) plus standard sample sections, and is marked as a sample document.
-- **Google link:** the apply form now asks for a Google link (Drive, Docs or Sites) to the student's resume or portfolio, besides the drive's own questions. It is required, must be `https://` on a Google domain, and is checked on the server. The placement team sees it as **Open Google link** on the Applicants page; students see it on My applications.
-- Existing databases are upgraded automatically (a `google_link` column is added on start). Applications made before this change simply have no link.
+- **Download JD:** every drive has a sample job description as a PDF. Students get a **Download JD (PDF)** button on the drive page; the placement team and coordinators get **Download JD** on each row of the Drives list. The PDF is built on the server from the drive's own details plus standard sample sections, and is marked as a sample document.
+- **Apply via Google Form:** when publishing a drive, the placement team can add a Google Form link. On such a drive the apply box shows **Apply via Google Form** (opens the form in a new tab) and an **I have applied** button. Clicking it records the application in XRecruit, so it shows under My applications and in the Applicants list. Drives with no Form link keep the in-app questions.
+- The Form link must be an `https://` Google link (`docs.google.com`, `forms.gle`, ...); this is checked on the server. Demo data: Hindustan Unilever and Deloitte use a Form link.
+- Existing databases are upgraded automatically (an `apply_link` column is added on start).
 - New dependency: `pdfkit` in `server/`. Run `npm run setup` once after pulling this version.
 
 ## Tests
